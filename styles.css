@@ -10,6 +10,16 @@
     box-sizing: border-box;
 }
 
+/* This ensures PREDICTABLE sizing of the box.*/
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+/* This ensures no TOFU boxes appear, no matter the language. */
+#app {
+    font-family: system-ui, -apple-system, monospace;
+}
+
 #stage {
     position: relative;
     aspect-ratio: 16/9;
@@ -24,16 +34,18 @@
     background-size: cover;
     background-position: center;
     pointer-events: none;
+    inset: 0;
 }
 
 /* CHANGE the value of z-index if you add or remove layers. */
 #portrait-layer {
     position: absolute;
-    z-index: 5;
+    z-index: 1;
     display: flex;
     justify-content: center;
     align-items: flex-end;
     pointer-events: none;
+    inset: 0;
 }
 
 /* Do NOT change the value of display. This must NOT be displayed until toggled on. */
@@ -62,7 +74,7 @@
     font-size: 0.95rem;
     letter-spacing: 0.02em;
     text-align: start;
-    min-height: 1.2em;
+    min-height: calc(1.5em * 3);
 }
 
 #dialogue-text {
@@ -85,4 +97,27 @@
 /* Hides the layer when there are NO choices. */
 #choices-layer:empty {
     display: none;
+}
+
+#choices-layer button {
+    padding: 0.75rem 1.25rem;
+    font: inherit;
+    text-align: start;
+    color: #f4f6fb;
+    background: rgba(20, 26, 42, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* Removes default ring while NOT keyboard-focused. Default focus ring otherwise looks CLUNKY. */
+#choices-layer button:focus {
+    outline: none;
+}
+
+/* Clear indicator for keyboard navigation */
+#choices-layer button:focus-visible {
+    outline: 3px solid #60a5fa;
+    outline-offset: 2px;
+    border-color: #60a5fa;
 }

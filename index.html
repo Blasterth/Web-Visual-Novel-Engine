@@ -12,7 +12,7 @@
     <script src="main.js" type="module"></script>
 </head>
 <body>
-    <div id="app"> <!-- This acts as the root point of the app. -->
+    <div id="app" dir="ltr"> <!-- This acts as the root point of the app. -->
         <div id="stage"> <!-- This separates the stage from parallel elements. -->
             <div id="bg-layer"> <!-- This is where the background image goes. -->
             </div>
@@ -20,13 +20,18 @@
                 <img id="portrait-img" alt="" /> <!-- This is where the actual image files go. -->
             </div>
             <section id="dialogue-layer"> <!-- This is where the text goes. -->
-                <div id="speaker-name"> <!-- This is where the name of the speaker goes -->
+                <div id="speaker-name"> <!-- This is where the name of the speaker goes. -->
                 </div>
                 <p id="dialogue-text"> <!-- This is where the main dialogue goes. -->
                 </p>
             </section>
             <div id="choices-layer" role="group"> <!-- This is where the choices go. -->
             </div>
+        </div>
+        <div id="controls"> <!-- This separates the controls from parallel elements. -->
+            <label for="locale-select">Language</label> <!-- This will display an autonym like English. -->
+            <select id="locale-select"></select> <!-- This is where the languages go. -->
+            <button id="reset-btn" type="button">Reset</button> <!-- This is the reset button. -->
         </div>
     </div>
 </body>
