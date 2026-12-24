@@ -1,0 +1,22 @@
+{
+    "meta" : {
+        "direction" : "rtl",
+        "locale" : "fa",
+        "language" : "فارسی"
+    },
+    "ui" : {
+        "reset" : "بازنشانی"
+    },
+    "nodes" : [
+        {
+            "id" : "placeholder-scene",
+            "before" : null,
+            "bg" : null,
+            "portrait" : null,
+            "speaker" : null,
+            "text" : null,
+            "after" : null,
+            "choices" : []
+        }
+    ]
+}

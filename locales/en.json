@@ -1,0 +1,22 @@
+{
+    "meta" : {
+        "direction" : "ltr",
+        "locale" : "en",
+        "language" : "English"
+    },
+    "ui" : {
+        "reset" : "Reset"
+    },
+    "nodes" : [
+        {
+            "id" : "placeholder-scene",
+            "before" : null,
+            "bg" : null,
+            "portrait" : null,
+            "speaker" : null,
+            "text" : null,
+            "after" : null,
+            "choices" : []
+        }
+    ]
+}
