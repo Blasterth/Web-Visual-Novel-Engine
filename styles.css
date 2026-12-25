@@ -1,4 +1,4 @@
-/* Some placeholder colors are placed here. TBX */
+/* Some placeholder colors are placed here. TBX. */
 :root {
     --dirty-black: #111111;
     --dirty-white: #EEEEEE;
@@ -10,12 +10,12 @@
     box-sizing: border-box;
 }
 
-/* This ensures PREDICTABLE sizing of the box.*/
+/* This ensures predictable sizing of the box. */
 *, *::before, *::after {
     box-sizing: border-box;
 }
 
-/* This ensures no TOFU boxes appear, no matter the language. */
+/* This ensures no tofu boxes appear, no matter the language. */
 #app {
     font-family: system-ui, -apple-system, monospace;
 }
@@ -26,8 +26,8 @@
     overflow: hidden;
 }
 
-/* Do NOT change the value of z-index. This layer should be BELOW everything else. */
-/* NEVER set z-index to a MINUS value. It can be UNPREDICTABLE.*/
+/* Do not change the value of z-index. This layer should be below everything else. */
+/* Never set z-index to a minus value. It can be unpredictable. */
 #bg-layer {
     position: absolute;
     z-index: 0;
@@ -37,7 +37,7 @@
     inset: 0;
 }
 
-/* CHANGE the value of z-index if you add or remove layers. */
+/* Change the value of z-index if you add or remove layers. */
 #portrait-layer {
     position: absolute;
     z-index: 1;
@@ -48,7 +48,7 @@
     inset: 0;
 }
 
-/* Do NOT change the value of display. This must NOT be displayed until toggled on. */
+/* Do not change the value of display. This must not be displayed until toggled on. */
 #portrait-img {
     max-height: 75%;
     width: auto;
@@ -68,7 +68,7 @@
     text-align: start;
 }
 
-/* KEEP min-height. It prevents layout jump on narration lines. */
+/* Keep min-height. It prevents layout jump on narration lines. */
 #speaker-name {
     font-weight: 700;
     font-size: 0.95rem;
@@ -94,7 +94,7 @@
     gap: 0.75rem;
 }
 
-/* Hides the layer when there are NO choices. */
+/* Hides the layer when there are no choices. */
 #choices-layer:empty {
     display: none;
 }
@@ -110,12 +110,12 @@
     cursor: pointer;
 }
 
-/* Removes default ring while NOT keyboard-focused. Default focus ring otherwise looks CLUNKY. */
+/* Removes default ring while not keyboard-focused. Default focus ring otherwise looks clunky. */
 #choices-layer button:focus {
     outline: none;
 }
 
-/* Clear indicator for keyboard navigation */
+/* Clear indicator for keyboard navigation. */
 #choices-layer button:focus-visible {
     outline: 3px solid #60a5fa;
     outline-offset: 2px;
