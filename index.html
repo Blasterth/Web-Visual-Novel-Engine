@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<html lang="en" dir="ltr"></html>
 <head>
     <!-- Basics -->
     <meta charset="UTF-8">
@@ -12,9 +13,10 @@
     <script src="main.js" type="module"></script>
 </head>
 <body>
-    <div id="app" dir="ltr"> <!-- This acts as the root point of the app. -->
+    <div id="app"> <!-- This acts as the root point of the app. -->
         <div id="stage"> <!-- This separates the stage from parallel elements. -->
             <div id="bg-layer"> <!-- This is where the background image goes. -->
+                <img id="bg-img" alt="" /> <!-- This is where the actual image files go. -->
             </div>
             <div id="portrait-layer"> <!-- This is where the sprites go. -->
                 <img id="portrait-img" alt="" /> <!-- This is where the actual image files go. -->
@@ -28,10 +30,6 @@
             <div id="choices-layer" role="group"> <!-- This is where the choices go. -->
             </div>
         </div>
-        <div id="controls"> <!-- This separates the controls from parallel elements. -->
-            <label for="locale-select"></label> <!-- This will display an autonym like English. -->
-            <select id="locale-select"></select> <!-- This is where the languages go. -->
-            <button id="reset-btn" type="button">Reset</button> <!-- This is the reset button. -->
         </div>
     </div>
 </body>
