@@ -30,7 +30,7 @@
 /* Never set z-index to a minus value. It can be unpredictable. */
 #bg-layer {
     position: absolute;
-    z-index: 0;
+    z-index: 1;
     background-size: cover;
     background-position: center;
     pointer-events: none;
@@ -40,7 +40,7 @@
 /* Change the value of z-index if you add or remove layers. */
 #portrait-layer {
     position: absolute;
-    z-index: 1;
+    z-index: 2;
     display: flex;
     justify-content: center;
     align-items: flex-end;
@@ -53,12 +53,12 @@
     max-height: 75%;
     width: auto;
     object-fit: contain;
-    display: none;
+    /*display: none;*/
 }
 
 #dialogue-layer {
     position: absolute;
-    z-index: 2;
+    z-index: 3;
     inset-inline: 5%;
     inset-block-end: 4%;
     padding: 1rem 1.25rem;
@@ -86,7 +86,7 @@
 
 #choices-layer {
     position: absolute;
-    z-index: 3;
+    z-index: 4;
     display: flex;
     inset-inline: 15%;
     inset-block-start: 28%;

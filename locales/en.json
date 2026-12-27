@@ -9,13 +9,53 @@
     },
     "nodes" : [
         {
-            "id" : "placeholder-scene",
+            "id" : "demo-1",
             "before" : null,
-            "bg" : null,
-            "portrait" : null,
-            "speaker" : null,
-            "text" : null,
-            "after" : null,
+            "bg" : "assets/bg-hex.gif",
+            "portrait" : "assets/portrait-ai-girl-shocked.png",
+            "speaker" : "Girl",
+            "text" : "A loop?",
+            "after" : "demo-2",
+            "choices" : []
+        },
+        {
+            "id" : "demo-2",
+            "before" : "demo-1",
+            "bg" : "assets/bg-hex.gif",
+            "portrait" : "assets/portrait-ai-girl-angry.png",
+            "speaker" : "Girl",
+            "text" : "Not again!",
+            "after" : "demo-3",
+            "choices" : []
+        },
+        {
+            "id" : "demo-3",
+            "before" : "demo-2",
+            "bg" : "assets/bg-hex.gif",
+            "portrait" : "assets/portrait-ai-girl-sad.png",
+            "speaker" : "Girl",
+            "text" : "When will it end?",
+            "after" : "demo-4",
+            "choices" : []
+        },
+        {
+            "id" : "demo-4",
+            "before" : "demo-3",
+            "bg" : "assets/bg-hex.gif",
+            "portrait" : "assets/portrait-ai-girl-neutral.png",
+            "speaker" : "Girl",
+            "text" : "You see, this is a demo.",
+            "after" : "demo-5",
+            "choices" : []
+        },
+        {
+            "id" : "demo-5",
+            "before" : "demo-4",
+            "bg" : "assets/bg-hex.gif",
+            "portrait" : "assets/portrait-ai-girl-happy.png",
+            "speaker" : "Girl",
+            "text" : "But is also...",
+            "after" : "demo-1",
             "choices" : []
         }
     ]
