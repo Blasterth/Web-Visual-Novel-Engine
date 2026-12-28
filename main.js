@@ -9,21 +9,40 @@ const startNode = data.nodes.find(node => node.before === null);
 if (!startNode) {
     throw new Error("No node found with before: null.");
 }
-if (!startNode.portrait) {
-    throw new Error("The starting node has no portrait image path.");
-}
 
-const portraitImgValue = document.querySelector("#portrait-img");
-if (!portraitImgValue) {
-    throw new Error('Image element "#portrait-img" was not found.');
-}
-
+const portraitImg = document.querySelector("#portrait-img");
 const bgImg = document.querySelector("#bg-img");
 const speakerName = document.querySelector("#speaker-name");
 const dialogueText = document.querySelector("#dialogue-text");
+const dialogueLayer = document.querySelector("#dialogue-layer");
 
-portraitImgValue.src = startNode.portrait ?? "";
-portraitImgValue.alt = startNode.speaker ?? "";
-bgImg.src = startNode.bg ?? "";
-speakerName.textContent = startNode.speaker ?? "";
-dialogueText.textContent = startNode.text ?? "";
+if (!portraitImg || !bgImg || !speakerName || !dialogueText || !dialogueLayer) {
+    throw new Error("A required scene element was not found.");
+}
+
+let currentNode = startNode;
+
+function renderNode(node) {
+    portraitImg.src = node.portrait ?? "";
+    portraitImg.alt = node.speaker ?? "";
+    bgImg.src = node.bg ?? "";
+    speakerName.textContent = node.speaker ?? "";
+    dialogueText.textContent = node.text ?? "";
+}
+
+function advanceNode() {
+    if (!currentNode.after) {
+        return;
+    }
+
+    const nextNode = data.nodes.find(node => node.id === currentNode.after);
+    if (!nextNode) {
+        throw new Error(`No node found with id: ${currentNode.after}.`);
+    }
+
+    currentNode = nextNode;
+    renderNode(currentNode);
+}
+
+dialogueLayer.addEventListener("click", advanceNode);
+renderNode(currentNode);
