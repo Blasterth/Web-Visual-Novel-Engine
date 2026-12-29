@@ -1,35 +1,27 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr"></html>
+<html lang="en" dir="ltr">
 <head>
-    <!-- Basics -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Web-Visual-Novel-Engine</title>
-
-    <!-- Style -->
+    <title>Web Visual Novel Engine</title>
     <link rel="stylesheet" href="styles.css">
-
-    <!-- Script -->
     <script src="main.js" type="module"></script>
 </head>
 <body>
-    <div id="app"> <!-- This acts as the root point of the app. -->
-        <div id="stage"> <!-- This separates the stage from parallel elements. -->
-            <div id="bg-layer"> <!-- This is where the background image goes. -->
-                <img id="bg-img" alt="" /> <!-- This is where the actual image files go. -->
+    <main id="app">
+        <div id="stage">
+            <div id="bg-layer" aria-hidden="true">
+                <img id="bg-img" alt="">
             </div>
-            <div id="portrait-layer"> <!-- This is where the sprites go. -->
-                <img id="portrait-img" alt="" /> <!-- This is where the actual image files go. -->
+            <div id="portrait-layer" aria-hidden="true">
+                <img id="portrait-img" alt="">
             </div>
-            <section id="dialogue-layer"> <!-- This is where the text goes. -->
-                <div id="speaker-name"> <!-- This is where the name of the speaker goes. -->
-                </div>
-                <p id="dialogue-text"> <!-- This is where the main dialogue goes. -->
-                </p>
+            <section id="dialogue-layer" role="button" tabindex="0" aria-label="Next dialogue">
+                <div id="speaker-name"></div>
+                <p id="dialogue-text"></p>
             </section>
-            <div id="choices-layer" role="group"> <!-- This is where the choices go. -->
-            </div>
+            <div id="choices-layer" role="group" aria-label="Choices"></div>
         </div>
-        </div>
-    </div>
+    </main>
 </body>
+</html>
