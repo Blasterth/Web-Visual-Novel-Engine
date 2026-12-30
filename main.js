@@ -22,16 +22,76 @@ if (!portraitImg || !bgImg || !speakerName || !dialogueText || !dialogueLayer ||
 }
 
 let currentNode = startNode;
+let typingTimer;
+let isTyping = false;
+// Milliseconds between characters.
+const TYPEWRITER_DELAY_MS = 35;
 
 function renderNode(node) {
     portraitImg.src = node.portrait ?? "";
     portraitImg.alt = node.speaker ?? "";
     bgImg.src = node.bg ?? "";
     speakerName.textContent = node.speaker ?? "";
-    dialogueText.textContent = node.text ?? "";
     choicesLayer.replaceChildren();
+    startTypewriter(node.text ?? "");
+}
 
-    for (const choice of node.choices ?? []) {
+function startTypewriter(text) {
+    clearTimeout(typingTimer);
+    const characters = Array.from(text);
+    let index = 0;
+    isTyping = characters.length > 0;
+    dialogueText.textContent = "";
+
+    if (!isTyping) {
+        renderChoices();
+        return;
+    }
+
+    function typeNextCharacter() {
+        index += 1;
+        dialogueText.textContent = characters.slice(0, index).join("");
+
+        if (index < characters.length) {
+            typingTimer = setTimeout(typeNextCharacter, TYPEWRITER_DELAY_MS);
+        } else {
+            isTyping = false;
+            renderChoices();
+        }
+    }
+
+    typingTimer = setTimeout(typeNextCharacter, TYPEWRITER_DELAY_MS);
+}
+
+function finishTypewriter() {
+    clearTimeout(typingTimer);
+    dialogueText.textContent = currentNode.text ?? "";
+    isTyping = false;
+    renderChoices();
+}
+
+function advanceNode() {
+    // The first input reveals the whole line; the next one advances.
+    if (isTyping) {
+        finishTypewriter();
+        return;
+    }
+
+    if (!currentNode.after) {
+        return;
+    }
+
+    const nextNode = data.nodes.find(node => node.id === currentNode.after);
+    if (!nextNode) {
+        throw new Error(`No node found with id: ${currentNode.after}.`);
+    }
+
+    currentNode = nextNode;
+    renderNode(currentNode);
+}
+
+function renderChoices() {
+    for (const choice of currentNode.choices ?? []) {
         const button = document.createElement("button");
         button.type = "button";
         button.textContent = choice.text;
@@ -45,20 +105,6 @@ function renderNode(node) {
         });
         choicesLayer.append(button);
     }
-}
-
-function advanceNode() {
-    if (!currentNode.after) {
-        return;
-    }
-
-    const nextNode = data.nodes.find(node => node.id === currentNode.after);
-    if (!nextNode) {
-        throw new Error(`No node found with id: ${currentNode.after}.`);
-    }
-
-    currentNode = nextNode;
-    renderNode(currentNode);
 }
 
 dialogueLayer.addEventListener("click", advanceNode);
