@@ -24,6 +24,7 @@ if (!portraitImg || !bgImg || !speakerName || !dialogueText || !dialogueLayer ||
 let currentNode = startNode;
 let typingTimer;
 let isTyping = false;
+let typingTextNode;
 // Milliseconds between characters.
 const TYPEWRITER_DELAY_MS = 35;
 
@@ -41,7 +42,8 @@ function startTypewriter(text) {
     const characters = Array.from(text);
     let index = 0;
     isTyping = characters.length > 0;
-    dialogueText.textContent = "";
+    typingTextNode = document.createTextNode("");
+    dialogueText.replaceChildren(typingTextNode);
 
     if (!isTyping) {
         renderChoices();
@@ -49,13 +51,14 @@ function startTypewriter(text) {
     }
 
     function typeNextCharacter() {
+        typingTextNode.appendData(characters[index]);
         index += 1;
-        dialogueText.textContent = characters.slice(0, index).join("");
 
         if (index < characters.length) {
             typingTimer = setTimeout(typeNextCharacter, TYPEWRITER_DELAY_MS);
         } else {
             isTyping = false;
+            typingTextNode = null;
             renderChoices();
         }
     }
@@ -67,6 +70,7 @@ function finishTypewriter() {
     clearTimeout(typingTimer);
     dialogueText.textContent = currentNode.text ?? "";
     isTyping = false;
+    typingTextNode = null;
     renderChoices();
 }
 
